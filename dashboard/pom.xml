@@ -13,11 +13,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.npst</groupId>
+    <groupId>com.paymentbackend</groupId>
     <artifactId>dashboard</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>dashboard</name>
-    <description>NPST Customer Care Dashboard</description>
+    <description>Payment Backend Customer Care Dashboard</description>
 
     <properties>
         <java.version>21</java.version>

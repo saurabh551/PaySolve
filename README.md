@@ -1,4 +1,4 @@
-🏦 NPST Secure Microservices Platform
+🏦 Payment Backend Secure Microservices Platform
 
 
 📌 Overview
@@ -153,6 +153,7 @@ API Documentation (Swagger)
 Swagger UI is available on the Dashboard service.
 
 URL:
+
 https://localhost:8080/swagger-ui/index.html
 
 Notes:
@@ -239,7 +240,7 @@ curl -k "https://localhost:8080/token?role=ADMIN"
 Step 4: Access Protected APIs
 curl -k \
 -H "Authorization: Bearer <JWT_TOKEN>" \
-https://localhost:8081/api/transactions
+https://localhost:8080/api/transactions
 
 
 curl -k \
@@ -268,8 +269,8 @@ Security Validation Proof:
 Scenario	                  Expected                      Result
 No token	                  401                           Unauthorized
 Invalid token	              401                           Unauthorized
-Valid token + wrong role	  403                          Forbidden
-Valid token + correct role	200                        OK
+Valid token + wrong role	  403                           Forbidden
+Valid token + correct role	200                           OK
 
 
 Author
