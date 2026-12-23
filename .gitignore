@@ -1,0 +1,15 @@
+# Build output
+target/
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors and system files
+.idea/
+*.iml
+.vscode/
+.DS_Store
