@@ -15,7 +15,7 @@ public class OpenApiConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("Payment Backend Dashboard API")
+                        .title("PaySolve API")
                         .version("1.0")
                         .description("Secure APIs for Transactions, Refunds, Admin operations")
                 )
