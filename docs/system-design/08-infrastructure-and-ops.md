@@ -18,10 +18,10 @@ First, create the table and demo data with the SQL in [Data model](05-data-model
 
 ```bash
 # Dashboard, in one terminal
-cd dashboard && mvn spring-boot:run
+cd backend/dashboard && mvn spring-boot:run
 
 # Gateway, in a second terminal
-cd api-gateway && mvn spring-boot:run
+cd backend/api-gateway && mvn spring-boot:run
 ```
 
 Check that all three work together. This should print a JSON list of transactions:
@@ -33,7 +33,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8081/api/transactions
 
 ## Configuration
 
-Dashboard settings are in `dashboard/src/main/resources/application.properties`. Environment variables override them:
+Dashboard settings are in `backend/dashboard/src/main/resources/application.properties`. Environment variables override them:
 
 | Environment variable | Default |
 |---|---|
@@ -42,13 +42,13 @@ Dashboard settings are in `dashboard/src/main/resources/application.properties`.
 | `SPRING_DATASOURCE_PASSWORD` | `root` |
 | `SERVER_PORT` | `8080` |
 
-- If you change the dashboard's port, also change the route in `api-gateway/src/main/resources/application.yml`.
+- If you change the dashboard's port, also change the route in `backend/api-gateway/src/main/resources/application.yml`.
 - The JWT secret is written in the Java code, so it cannot be changed this way yet ([A3](known-gaps.md#a3-secrets-are-in-the-repository)).
 - The dashboard's certificate is in `keystore.p12` and is valid until January 2036.
 
 ## Build
 
-Run in `dashboard/` or `api-gateway/`:
+Run in `backend/dashboard/` or `backend/api-gateway/`:
 
 ```bash
 mvn clean package      # creates target/<name>-0.0.1-SNAPSHOT.jar
@@ -87,7 +87,6 @@ This is planned. Track numbers refer to the [build order](01-architecture.md#bui
 
 | Service | Port |
 |---|---|
-| PostgreSQL | 5432 |
 | `transaction-service` | 8080 |
 | Gateway | 8081 |
 | `auth-service` | 8082 |
@@ -96,7 +95,17 @@ This is planned. Track numbers refer to the [build order](01-architecture.md#bui
 
 - Services use plain HTTP between themselves locally, so the self-signed certificates are no longer needed.
 - The frontend needs Node.js 22.13 or later in the 22.x line.
-- From Track 10, `docker compose up` starts everything.
+- The database is the Supabase development project, so you need an internet connection.
+- From Track 10, `docker compose up` starts all the applications.
+
+### Supabase projects
+
+| Project | Used for |
+|---|---|
+| `paysolve-dev` | Development; safe to break |
+| `paysolve-live` | The public link; demo data only |
+
+The free plan allows two active projects. Automated tests use neither: Testcontainers starts a temporary PostgreSQL.
 
 ### Configuration
 
@@ -138,7 +147,7 @@ GitHub Actions builds and tests every push, and only passing versions are deploy
 | 512 MB of memory and 0.1 CPU per Render service | Java starts slowly; limit its memory |
 | Free Render services cannot receive private traffic | Each service has a public address and must check tokens |
 | Supabase pauses a project after a week without activity | Open the site a day before a demo |
-| 500 MB per Supabase database | Keep large test data on your computer |
+| 500 MB per Supabase database | Keep large test data in the development project, and check its size |
 | Supabase's free direct connection is IPv6 only | Use the shared pooler in session mode |
 
 Also make sure the tables are not exposed through Supabase's automatic data API.

@@ -4,7 +4,7 @@ The backend today is a gateway and one service, the dashboard. [Target services]
 
 ## API gateway
 
-The gateway has no custom code beyond its main class. One route in `api-gateway/src/main/resources/application.yml` does all the work:
+The gateway has no custom code beyond its main class. One route in `backend/api-gateway/src/main/resources/application.yml` does all the work:
 
 | Setting | Value | Effect |
 |---|---|---|
@@ -14,7 +14,7 @@ The gateway has no custom code beyond its main class. One route in `api-gateway/
 
 ## Dashboard service
 
-Code is in `dashboard/src/main/java/com/paymentbackend/dashboard/`:
+Code is in `backend/dashboard/src/main/java/com/paymentbackend/dashboard/`:
 
 | Package | Contents |
 |---|---|
@@ -66,19 +66,28 @@ This is planned, not built. The [architecture](01-architecture.md#target) explai
 The target folders:
 
 ```
-BANK/
-├── api-gateway/
-├── auth-service/
-├── transaction-service/
-├── resolution-service/
-├── frontend/
-└── docs/
+PaySolve/
+├── .github/workflows/        Track 2
+├── backend/
+│   ├── api-gateway/          exists
+│   ├── auth-service/         Track 4
+│   ├── transaction-service/  today's dashboard, renamed in Track 5
+│   └── resolution-service/   Track 6
+├── frontend/                 Track 8
+├── docs/                     exists
+├── docker-compose.yml        Track 10
+├── .env.example              Track 3, setting names only
+├── .gitignore                exists
+└── README.md                 exists
 ```
 
-Each service keeps today's package layout: `config`, `controller`, `service`, `repository`, `entity`. Two packages are added:
+Create each folder when its track starts, not before.
+
+Each service keeps today's package layout: `config`, `controller`, `service`, `repository`, `entity`. Three packages are added:
 
 | Package | Contents |
 |---|---|
+| `dto` | Request and response objects, so database classes are never returned directly |
 | `error` | One `@RestControllerAdvice` class that gives every error the same JSON format |
 | `client` | Only in `resolution-service`: calls to `transaction-service`, with a timeout |
 

@@ -2,7 +2,7 @@
 
 The first three tables show what is used **today**. The rest is planned; see the [build order](01-architecture.md#build-order).
 
-## Dashboard service (`dashboard/pom.xml`)
+## Dashboard service (`backend/dashboard/pom.xml`)
 
 | Technology | Version | Used for in this project |
 |---|---|---|
@@ -19,7 +19,7 @@ The first three tables show what is used **today**. The rest is planned; see the
 
 \* Set by Spring Boot 4.0.1, not written in `pom.xml`.
 
-## API gateway (`api-gateway/pom.xml`)
+## API gateway (`backend/api-gateway/pom.xml`)
 
 | Technology | Version | Used for in this project |
 |---|---|---|
@@ -46,7 +46,7 @@ Versions are chosen when each track starts.
 |---|---|---|:-:|
 | No CI | GitHub Actions | Build and test on every push | 2 |
 | One startup test | JUnit, MockMvc, Testcontainers | Test the rules without installing a database | 2 |
-| MySQL | PostgreSQL | Available on Supabase's free plan | 3 |
+| MySQL | PostgreSQL on Supabase | Free, and the same database type in development and online | 3 |
 | Tables created by hand | Flyway | Each service creates its own tables | 3 |
 | `Double` for money | `BigDecimal` | Exact amounts | 3 |
 | Demo tokens | BCrypt passwords in `auth-service` | Real login | 4 |
@@ -62,7 +62,7 @@ Versions are chosen when each track starts.
 | Docker and Docker Compose | Starting everything with one command | 10 |
 | Vercel | Frontend | 11 |
 | Render | Gateway and three services | 11 |
-| Supabase | PostgreSQL | 11 |
+| Supabase | PostgreSQL: one project for development, one for the live site | 3, live in 11 |
 
 ## Frontend (`frontend/package.json`), planned
 

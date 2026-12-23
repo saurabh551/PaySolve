@@ -1,6 +1,6 @@
 # Known Gaps
 
-Each issue has an ID, so you can pick one and use it in a branch or commit, for example `fix/A1-role-checks`.
+Each issue has an ID, so you can use it in a commit message, for example `Fix A1: enforce roles`.
 
 A1 to E4 were found by reading the code and calling every endpoint on 23 December 2026, at commit `894da06`. E5 and F1 were added on 24 December 2026.
 
@@ -44,7 +44,7 @@ A1 to E4 were found by reading the code and calling every endpoint on 23 Decembe
 | [D1](#d1-whole-table-is-loaded-into-memory) | Whole table is loaded into memory | Medium | M | 5 | [ ] |
 | [D2](#d2-no-pagination) | No pagination | Medium | M | 5 | [ ] |
 | [E1](#e1-almost-no-tests) | Almost no tests | High | M | 2 | [ ] |
-| [E2](#e2-build-output-is-in-git) | Build output is in Git | Medium | S | 1 | [ ] |
+| [E2](#e2-build-output-is-in-git) | Build output is in Git | Medium | S | 1 | [x] |
 | [E3](#e3-test-is-in-the-wrong-folder) | Test is in the wrong folder | Low | S | 1 | [ ] |
 | [E4](#e4-leftover-settings) | Leftover settings | Low | S | 1 | [ ] |
 | [E5](#e5-gateway-uses-an-old-spring-boot-version) | Gateway uses an old Spring Boot version | Medium | M | 7 | [ ] |
@@ -109,14 +109,14 @@ When you fix one, change its `[ ]` to `[x]`.
 ### A5. Gateway uses plain HTTP
 
 - **Problem:** tokens travel unencrypted between the client and the gateway. A `keystore.p12` exists but is not configured.
-- **Where:** `api-gateway/src/main/resources/application.yml`
+- **Where:** `backend/api-gateway/src/main/resources/application.yml`
 - **Fix:** none needed locally. Online, Render and Vercel provide HTTPS.
 - **Fixed when:** the public link uses HTTPS from the browser to the gateway.
 
 ### A6. Gateway trusts any certificate
 
 - **Problem:** `useInsecureTrustManager: true` means the gateway would accept a fake dashboard server.
-- **Where:** `api-gateway/src/main/resources/application.yml`
+- **Where:** `backend/api-gateway/src/main/resources/application.yml`
 - **Fix:** use plain HTTP between services on one computer, and remove the setting. Online, the gateway calls each service's public HTTPS address, which has a trusted certificate.
 - **Fixed when:** requests work with the setting removed.
 
@@ -244,21 +244,20 @@ When you fix one, change its `[ ]` to `[x]`.
 ### E1. Almost no tests
 
 - **Problem:** the only test checks that the application starts, and it needs a running MySQL. It would not catch A1.
-- **Where:** `dashboard/src/test`
+- **Where:** `backend/dashboard/src/test`
 - **Fix:** test the role rules first, then login (A2) and refunds (C1).
 - **Fixed when:** undoing the A1 fix makes a test fail.
 
 ### E2. Build output is in Git
 
-- **Problem:** `api-gateway/target/` is committed, so building the project shows up as a change.
-- **Where:** `api-gateway/`
-- **Fix:** add an `api-gateway/.gitignore` containing `target/`, then run `git rm -r --cached api-gateway/target`.
+- **Fixed on 24 December 2026.** The root `.gitignore` covers `target/`, and the committed build files are no longer tracked.
+- **Problem:** `api-gateway/target/` was committed, so building the project showed up as a change.
 - **Fixed when:** `git status` stays clean after a build.
 
 ### E3. Test is in the wrong folder
 
 - **Problem:** `DashboardApplicationTests` is in `com/npst/dashboard` but its package is `com.paymentbackend.dashboard`.
-- **Where:** `dashboard/src/test/java`
+- **Where:** `backend/dashboard/src/test/java`
 - **Fix:** move it to `com/paymentbackend/dashboard`.
 - **Fixed when:** the folder and package match.
 
@@ -272,7 +271,7 @@ When you fix one, change its `[ ]` to `[x]`.
 ### E5. Gateway uses an old Spring Boot version
 
 - **Problem:** the gateway uses Spring Boot 3.2.5, which no longer gets free security updates. The dashboard uses 4.0.1.
-- **Where:** `api-gateway/pom.xml`
+- **Where:** `backend/api-gateway/pom.xml`
 - **Fix:** upgrade Spring Boot and Spring Cloud together, using a pair that Spring lists as compatible. Newer Spring Cloud Gateway versions rename the starter and the `spring.cloud.gateway` settings, so check the upgrade notes.
 - **Fixed when:** the gateway runs on a supported version and `/api/transactions` still works.
 

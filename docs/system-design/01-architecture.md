@@ -39,7 +39,7 @@ flowchart TB
     G --> T["transaction-service<br/>:8080"]
     G --> R["resolution-service<br/>:8083"]
     R -->|"Is this payment refundable?"| T
-    A --> DB[("PostgreSQL<br/>one schema per service")]
+    A --> DB[("Supabase PostgreSQL<br/>one schema per service")]
     T --> DB
     R --> DB
 ```
@@ -112,7 +112,7 @@ The unique rule in the database blocks a double refund even when two requests ar
 |---|:-:|---|
 | Backend | 1 | Clean repository, roles work |
 | | 2 | Tests and GitHub Actions |
-| | 3 | PostgreSQL with Flyway |
+| | 3 | PostgreSQL on Supabase, with Flyway |
 | | 4 | `auth-service` with a real login |
 | | 5 | `transaction-service`: clear errors, fast queries |
 | | 6 | `resolution-service`: real refunds and chargebacks |

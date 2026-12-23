@@ -1,6 +1,6 @@
 # 05. Data Model
 
-Today, `Transaction` is the only entity stored in the database (MySQL). Everything else is mocked or unused. The [target model](#target-model) stores all of it in PostgreSQL.
+Today, `Transaction` is the only entity stored in the database (MySQL). Everything else is mocked or unused. The [target model](#target-model) stores all of it in PostgreSQL on Supabase.
 
 ## `transactions` table
 
@@ -65,7 +65,7 @@ The dates are relative to when you run it, so right after adding the data the da
 
 ## Target model
 
-This is planned. One PostgreSQL database has a schema for each service, and each service connects with a user that can access only its own schema.
+This is planned. One Supabase PostgreSQL database has a schema for each service, and each service connects with a user that can access only its own schema.
 
 ```mermaid
 erDiagram
@@ -110,9 +110,21 @@ erDiagram
 
 | Schema | Service | Tables | Track |
 |---|---|---|:-:|
-| `transactions` | `transaction-service` | `transactions`, `audit_logs` | 3, audit in 7 |
-| `auth` | `auth-service` | `users`, `audit_logs` | 4, audit in 7 |
-| `resolution` | `resolution-service` | `refunds`, `chargebacks`, `audit_logs` | 6, audit in 7 |
+| `transaction_service` | `transaction-service` | `transactions`, `audit_logs` | 3, audit in 7 |
+| `auth_service` | `auth-service` | `users`, `audit_logs` | 4, audit in 7 |
+| `resolution_service` | `resolution-service` | `refunds`, `chargebacks`, `audit_logs` | 6, audit in 7 |
+
+### Create the schemas
+
+Supabase already uses a schema called `auth`, so the names here end in `_service`. Run this once per service in the Supabase SQL Editor:
+
+```sql
+CREATE SCHEMA auth_service;
+CREATE USER auth_app WITH PASSWORD 'choose-a-strong-password';
+GRANT USAGE, CREATE ON SCHEMA auth_service TO auth_app;
+```
+
+Never save the real password in Git. This SQL has not been tested yet; check it in Track 3.
 
 ### Points to understand
 

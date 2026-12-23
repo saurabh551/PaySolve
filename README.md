@@ -30,7 +30,7 @@ flowchart LR
 
 The gateway passes the `Authorization` header through unchanged. Only the dashboard validates tokens.
 
-**Next:** the dashboard will be split into three services (`auth-service`, `transaction-service` and `resolution-service`) on PostgreSQL, with a React frontend and a public link. See the [target architecture](docs/system-design/01-architecture.md#target) and [build order](docs/system-design/01-architecture.md#build-order).
+**Next:** the dashboard will be split into three services (`auth-service`, `transaction-service` and `resolution-service`) on PostgreSQL (Supabase), with a React frontend and a public link. See the [target architecture](docs/system-design/01-architecture.md#target) and [build order](docs/system-design/01-architecture.md#build-order).
 
 ## Tech stack
 
@@ -44,6 +44,17 @@ The gateway passes the `Authorization` header through unchanged. Only the dashbo
 | API docs | springdoc-openapi (Swagger UI) |
 | Build | Maven |
 | Frontend (planned) | React 19, TypeScript, Vite, Tailwind CSS |
+
+## Project structure
+
+```
+PaySolve/
+├── backend/
+│   ├── api-gateway/    routes requests
+│   └── dashboard/      tokens and business logic
+├── docs/               user stories and system design
+└── README.md
+```
 
 ## Run it locally
 
@@ -63,13 +74,13 @@ export SPRING_DATASOURCE_PASSWORD=your_password
 **2. Start the dashboard** at `https://localhost:8080`
 
 ```bash
-cd dashboard && mvn spring-boot:run
+cd backend/dashboard && mvn spring-boot:run
 ```
 
 **3. Start the gateway** in a second terminal, at `http://localhost:8081`
 
 ```bash
-cd api-gateway && mvn spring-boot:run
+cd backend/api-gateway && mvn spring-boot:run
 ```
 
 **4. Get a token and call the API**
