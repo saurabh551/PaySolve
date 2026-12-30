@@ -13,11 +13,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.paymentbackend</groupId>
+    <groupId>com.paysolve</groupId>
     <artifactId>dashboard</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>dashboard</name>
-    <description>Payment Backend Customer Care Dashboard</description>
+    <name>PaySolve Dashboard</name>
+    <description>PaySolve Customer Care Dashboard</description>
 
     <properties>
         <java.version>21</java.version>

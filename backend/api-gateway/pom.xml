@@ -14,9 +14,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.paymentbackend</groupId>
+    <groupId>com.paysolve</groupId>
     <artifactId>api-gateway</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+
+    <name>PaySolve API Gateway</name>
 
     <properties>
         <java.version>21</java.version>

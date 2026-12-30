@@ -147,10 +147,12 @@ ID,Amount,Status,Email,Merchant,PaymentMethod,CreatedAt
 
 ## Swagger and Postman
 
-Swagger UI (`https://localhost:8080/swagger-ui/index.html`) currently needs a token, so [a browser gets a 401](known-gaps.md#a4-swagger-ui-returns-401-in-a-browser). Until that is fixed, you can download the spec from the running dashboard and import it into Postman:
+Open [Swagger UI](https://localhost:8080/swagger-ui/index.html) without a token. To call protected endpoints, use **Authorize** and paste the JWT from `GET /token`.
+
+To import the API into Postman, download the OpenAPI definition from the running dashboard:
 
 ```bash
-curl -k -H "Authorization: Bearer $TOKEN" https://localhost:8080/v3/api-docs -o openapi.json
+curl -k https://localhost:8080/v3/api-docs -o openapi.json
 ```
 
 ## Planned API

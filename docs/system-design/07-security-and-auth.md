@@ -8,7 +8,7 @@ The sections up to [Target design](#target-design) describe the code **today**.
 
 | Control | Status |
 |---|---|
-| A valid token is required everywhere except `/token` | Working |
+| A valid token is required except for `/token`, Swagger UI and the OpenAPI definition | Working |
 | Tokens expire after one hour | Working |
 | Role checks | **Not enforced** ([A1](known-gaps.md#a1-roles-are-not-enforced)) |
 | Real login | **Missing** ([A2](known-gaps.md#a2-anyone-can-get-an-admin-token)) |

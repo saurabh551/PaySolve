@@ -14,7 +14,7 @@ The gateway has no custom code beyond its main class. One route in `backend/api-
 
 ## Dashboard service
 
-Code is in `backend/dashboard/src/main/java/com/paymentbackend/dashboard/`:
+The gateway uses `com.paysolve.gateway`. Dashboard code is in `backend/dashboard/src/main/java/com/paysolve/dashboard/`:
 
 | Package | Contents |
 |---|---|

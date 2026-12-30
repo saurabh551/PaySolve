@@ -22,13 +22,13 @@ A1 to E4 were found by reading the code and calling every endpoint on 23 Decembe
 
 | ID | Issue | Priority | Size | Track | Done |
 |---|---|---|---|:-:|:-:|
-| [A1](#a1-roles-are-not-enforced) | Roles are not enforced | High | S | 1 | [ ] |
+| [A1](#a1-roles-are-not-enforced) | Roles are not enforced | High | S | 1 | [x] |
 | [A2](#a2-anyone-can-get-an-admin-token) | Anyone can get an ADMIN token | High | L | 4 | [ ] |
 | [A3](#a3-secrets-are-in-the-repository) | Secrets are in the repository | High | M | 4 | [ ] |
-| [A4](#a4-swagger-ui-returns-401-in-a-browser) | Swagger UI returns 401 in a browser | High | S | 1 | [ ] |
+| [A4](#a4-swagger-ui-returns-401-in-a-browser) | Swagger UI returns 401 in a browser | High | S | 1 | [x] |
 | [A5](#a5-gateway-uses-plain-http) | Gateway uses plain HTTP | Low | S | 11 | [ ] |
 | [A6](#a6-gateway-trusts-any-certificate) | Gateway trusts any certificate | Medium | M | 7 | [ ] |
-| [A7](#a7-server-creates-session-cookies) | Server creates session cookies | Low | S | 1 | [ ] |
+| [A7](#a7-server-creates-session-cookies) | Server creates session cookies | Low | S | 1 | [x] |
 | [B1](#b1-unknown-transaction-returns-200) | Unknown transaction returns 200 | Medium | S | 5 | [ ] |
 | [B2](#b2-invalid-role-returns-401-or-500) | Invalid role returns 401 or 500 | Low | S | 4 | [ ] |
 | [B3](#b3-filters-do-not-combine) | Filters do not combine | Medium | M | 5 | [ ] |
@@ -45,8 +45,8 @@ A1 to E4 were found by reading the code and calling every endpoint on 23 Decembe
 | [D2](#d2-no-pagination) | No pagination | Medium | M | 5 | [ ] |
 | [E1](#e1-almost-no-tests) | Almost no tests | High | M | 2 | [ ] |
 | [E2](#e2-build-output-is-in-git) | Build output is in Git | Medium | S | 1 | [x] |
-| [E3](#e3-test-is-in-the-wrong-folder) | Test is in the wrong folder | Low | S | 1 | [ ] |
-| [E4](#e4-leftover-settings) | Leftover settings | Low | S | 1 | [ ] |
+| [E3](#e3-test-is-in-the-wrong-folder) | Test is in the wrong folder | Low | S | 1 | [x] |
+| [E4](#e4-leftover-settings) | Leftover settings | Low | S | 1 | [x] |
 | [E5](#e5-gateway-uses-an-old-spring-boot-version) | Gateway uses an old Spring Boot version | Medium | M | 7 | [ ] |
 | [F1](#f1-there-is-no-frontend) | There is no frontend | Medium | L | 8 | [ ] |
 
@@ -256,10 +256,7 @@ When you fix one, change its `[ ]` to `[x]`.
 
 ### E3. Test is in the wrong folder
 
-- **Problem:** `DashboardApplicationTests` is in `com/npst/dashboard` but its package is `com.paymentbackend.dashboard`.
-- **Where:** `backend/dashboard/src/test/java`
-- **Fix:** move it to `com/paymentbackend/dashboard`.
-- **Fixed when:** the folder and package match.
+- **Fixed:** Moved `DashboardApplicationTests` to `backend/dashboard/src/test/java/com/paysolve/dashboard/` to match the application package `com.paysolve.dashboard`.
 
 ### E4. Leftover settings
 
