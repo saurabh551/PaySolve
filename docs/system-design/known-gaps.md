@@ -43,7 +43,7 @@ A1 to E4 were found by reading the code and calling every endpoint on 23 Decembe
 | [C6](#c6-a-missing-date-breaks-reports) | A missing date breaks reports | Low | S | 3 | [ ] |
 | [D1](#d1-whole-table-is-loaded-into-memory) | Whole table is loaded into memory | Medium | M | 5 | [ ] |
 | [D2](#d2-no-pagination) | No pagination | Medium | M | 5 | [ ] |
-| [E1](#e1-almost-no-tests) | Almost no tests | High | M | 2 | [ ] |
+| [E1](#e1-almost-no-tests) | Almost no tests | High | M | 2 | [x] |
 | [E2](#e2-build-output-is-in-git) | Build output is in Git | Medium | S | 1 | [x] |
 | [E3](#e3-test-is-in-the-wrong-folder) | Test is in the wrong folder | Low | S | 1 | [x] |
 | [E4](#e4-leftover-settings) | Leftover settings | Low | S | 1 | [x] |
@@ -243,10 +243,8 @@ When you fix one, change its `[ ]` to `[x]`.
 
 ### E1. Almost no tests
 
-- **Problem:** the only test checks that the application starts, and it needs a running MySQL. It would not catch A1.
-- **Where:** `backend/dashboard/src/test`
-- **Fix:** test the role rules first, then login (A2) and refunds (C1).
-- **Fixed when:** undoing the A1 fix makes a test fail.
+- **Fixed:** [RoleAccessTest](../../backend/dashboard/src/test/java/com/paysolve/dashboard/RoleAccessTest.java) checks 10 requests with no token and with each of the three roles.
+- **Verified:** All 40 checks passed with method security enabled. Disabling it caused six AGENT checks to fail, including the refund check.
 
 ### E2. Build output is in Git
 
