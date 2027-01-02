@@ -1,6 +1,6 @@
 # 08. Infrastructure and Ops
 
-Everything runs on one machine today. There is no Docker setup, CI pipeline or cloud deployment. These are planned in [Target setup](#target-setup).
+The applications run locally. GitHub Actions builds and tests both backend applications on every push. Docker Compose and cloud deployment are planned in [Target setup](#target-setup).
 
 ## Services
 
@@ -55,7 +55,7 @@ mvn clean package      # creates target/<name>-0.0.1-SNAPSHOT.jar
 java -jar target/dashboard-0.0.1-SNAPSHOT.jar
 ```
 
-The dashboard's test needs MySQL. Add `-DskipTests` to build without it.
+Keep Docker running for the dashboard tests. Testcontainers starts a temporary MySQL 8.4 database. The dashboard still uses local MySQL when you run the app.
 
 ## Logs
 

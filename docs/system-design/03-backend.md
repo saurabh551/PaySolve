@@ -102,6 +102,6 @@ Each service keeps today's package layout: `config`, `controller`, `service`, `r
 
 ## Tests
 
-There is one test, `DashboardApplicationTests`, which checks that the application starts. It needs a running MySQL. See [E1](known-gaps.md#e1-almost-no-tests).
+`RoleAccessTest` checks ten requests with no token and with each of the three roles. `DashboardApplicationTests` starts MySQL 8.4 in Docker and checks that the dashboard connects to the temporary database.
 
-From Track 2, tests use Testcontainers and run on every push. Each new service gets its own tests.
+The [backend workflow](../../.github/workflows/backend.yml) runs Maven verify for each backend application on every push.

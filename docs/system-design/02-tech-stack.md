@@ -37,6 +37,8 @@ The two services are separate Maven projects, so they can use different Spring B
 |---|---|---|
 | MySQL | Not pinned | Stores transactions |
 | Maven | Not pinned; the dashboard also has a wrapper, `mvnw` | Building and running both services |
+| GitHub Actions | | Runs Maven verify for the gateway and dashboard on every push |
+| JUnit, MockMvc, Testcontainers | Managed by Spring Boot | Check role rules and start the dashboard against temporary MySQL |
 
 ## Planned backend changes
 
@@ -44,8 +46,6 @@ Versions are chosen when each track starts.
 
 | Today | Target | Why | Track |
 |---|---|---|:-:|
-| No CI | GitHub Actions | Build and test on every push | 2 |
-| One startup test | JUnit, MockMvc, Testcontainers | Test the rules without installing a database | 2 |
 | MySQL | PostgreSQL on Supabase | Free, and the same database type in development and online | 3 |
 | Tables created by hand | Flyway | Each service creates its own tables | 3 |
 | `Double` for money | `BigDecimal` | Exact amounts | 3 |
