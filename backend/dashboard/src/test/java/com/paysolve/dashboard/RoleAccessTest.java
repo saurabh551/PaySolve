@@ -54,7 +54,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ParameterizedClass(name = "{0}")
 @CsvSource({
         "NO_TOKEN,   401, 401",
-        "AGENT,      200, 200",
+        "AGENT,      200, 403",
         "SUPERVISOR, 200, 200",
         "ADMIN,      200, 200"
 })
